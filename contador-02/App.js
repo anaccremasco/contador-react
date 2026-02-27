@@ -6,6 +6,7 @@ export default function App() {
 
   const incrementar = () => { setContador(contador + 1); }
   const decrementar = () => { setContador(contador - 1); }
+  const reset = () => setContador(0)
 
   return (
     <View style={styles.container}>
@@ -16,6 +17,10 @@ export default function App() {
       <View style={styles.linhaDeBotoes}>
         <TouchableOpacity style={styles.botaoMenos} onPress={decrementar}>
           <Text style={styles.textoBotao}>-</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.botaoReset} onPress={reset}>
+          <Text style={styles.textoBotao}>Reset</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.botaoMais} onPress={incrementar}>
@@ -57,6 +62,12 @@ const styles = StyleSheet.create({
   },
   botaoMenos: {
     backgroundColor: "#c7210f",
+    paddingHorizontal: 30,
+    paddingVertical: 15,
+    borderRadius: 10,
+  },
+  botaoReset: {
+    backgroundColor: "#0f7dc7",
     paddingHorizontal: 30,
     paddingVertical: 15,
     borderRadius: 10,
